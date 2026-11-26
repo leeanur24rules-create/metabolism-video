@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+</head>
+<body style="margin:0">
+<title>Метаболизм и его виды</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500&family=Oswald:wght@600&display=swap">
+<style>
+/* Layout: one 16:9 video with a flat control strip under it. Dark by design. */
+:root{
+  --bg:#05090e; --fg:#e6f4f3; --muted:#7f9aa3; --panel:#0b151c; --accent:#58e6d9; --line:#24424b;
+  --f-body:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;
+  --f-display:'Oswald','Arial Narrow','Segoe UI',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;
+  padding-block:22px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));box-sizing:border-box}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.eyebrow{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,3.2vw,36px);margin:0;line-height:1.1;text-transform:uppercase;letter-spacing:.03em;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:14px}
+.player{display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;background:#02050a;border:1px solid var(--line);border-radius:3px;box-sizing:border-box}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:500 14px var(--f-body);letter-spacing:.02em;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:9px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:#03110f;border-color:var(--accent)}
+button:hover{border-color:var(--accent)}
+button:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.player:fullscreen{padding:10px;box-sizing:border-box;justify-content:center}
+.player:fullscreen video{width:auto;height:100%;max-height:calc(100vh - 70px);margin:0 auto;border:0}
+.lang{margin:0;font:500 14px var(--f-mono)}.lang a{color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Биология · 3D био-сканер</p>
+  <h1>Метаболизм и его виды</h1>
+  <p class="sub">Откуда мышца берёт энергию: катаболизм, АТФ и анаболизм за одну минуту, со звуком.</p>
+  <p class="lang"><a href="index.html">Қазақша нұсқасы →</a></p>
+  <div class="player" id="player">
+    <video id="v" src="video-ru.mp4" poster="poster-ru.jpg" controls playsinline preload="metadata" aria-label="3D-ролик о метаболизме"></video>
+    <div class="controls">
+      <button id="bStart" class="primary" type="button">▶ Старт</button>
+      <button id="bPause" type="button">❚❚ Пауза</button>
+      <button id="bRestart" type="button">↺ Сначала</button>
+      <button id="bFull" type="button">⛶ Во весь экран</button>
+    </div>
+  </div>
+  <p class="sub">Пробел — пуск и пауза · F — во весь экран · ← → — перемотка на 5 с.</p>
+</div>
+
+<script>
+(function(){
+const v=document.getElementById('v'), player=document.getElementById('player');
+const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{});};
+document.getElementById('bStart').addEventListener('click',play);
+document.getElementById('bPause').addEventListener('click',()=>v.pause());
+document.getElementById('bRestart').addEventListener('click',()=>{v.currentTime=0;play();});
+function full(){
+  if(document.fullscreenElement){document.exitFullscreen();return;}
+  const f=player.requestFullscreen||player.webkitRequestFullscreen;
+  if(f){try{const p=f.call(player);if(p&&p.catch)p.catch(()=>{});}catch(e){}}
+}
+document.getElementById('bFull').addEventListener('click',full);
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='BUTTON'||e.target===v)return;
+  if(e.code==='Space'){e.preventDefault();v.paused?play():v.pause();}
+  else if(e.code==='KeyF'){full();}
+  else if(e.code==='ArrowRight'){v.currentTime=Math.min(v.duration||63,v.currentTime+5);}
+  else if(e.code==='ArrowLeft'){v.currentTime=Math.max(0,v.currentTime-5);}
+});
+})();
+</script>
+
+</body>
+</html>
